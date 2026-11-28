@@ -229,18 +229,97 @@ else
 fi
 
 python3 - << 'PY'
-import re, collections, pathlib, sys
+import html, json, re, collections, pathlib, sys
 titles=[]
 h1s=[]
-for p in pathlib.Path('.').glob('*.html'):
+bad=False
+DOMAIN='https://springfieldjunkremovalservice.com'
+OFFER_DESCRIPTION=(
+    'Request a free quote by phone or the quote form. This site does not publish a price list. '
+    'Volume, weight, material, and access change the price. Sending the form does not book the job. '
+    'The job is booked when you approve the quote.'
+)
+for p in sorted(pathlib.Path('.').glob('*.html')):
     t=p.read_text()
     titles.append(re.search(r'<title>(.*?)</title>', t).group(1))
     h1s.append(re.search(r'<h1>(.*?)</h1>', t).group(1))
     blocks=re.findall(r'<script type="application/ld\+json">\s*(.*?)\s*</script>', t, re.S)
-    import json
+    graphs=[]
     for b in blocks:
-        json.loads(b)
-bad=False
+        graphs.append(json.loads(b))
+    services=[g for g in graphs if g.get('@type')=='Service']
+    offers=[g for g in graphs if g.get('@type')=='Offer']
+    crumbs=re.search(r'<p class="crumbs">(.*?)</p>', t)
+    lists=[g for g in graphs if g.get('@type')=='BreadcrumbList']
+    if p.name=='index.html':
+        if crumbs or lists:
+            print('HOMEPAGE CRUMB', p.name)
+            bad=True
+    elif not crumbs or len(lists)!=1:
+        print('CRUMB MISMATCH', p.name, bool(crumbs), len(lists))
+        bad=True
+    else:
+        parts=crumbs.group(1).split(' / ')
+        visible=[html.unescape(re.sub(r'<[^>]+>', '', part)) for part in parts]
+        hrefs=[]
+        for part in parts:
+            link=re.search(r'href="([^"]+)"', part)
+            hrefs.append(link.group(1) if link else None)
+        elements=lists[0]['itemListElement']
+        names=[el.get('name') for el in elements]
+        if names!=visible:
+            print('CRUMB NAMES', p.name, names, visible)
+            bad=True
+        canonical=re.search(r'rel="canonical" href="([^"]+)"', t)
+        for index, el in enumerate(elements):
+            if el.get('position')!=index+1:
+                print('CRUMB POSITION', p.name, el)
+                bad=True
+            href=hrefs[index]
+            if href:
+                expected=DOMAIN+'/' if href=='/' else DOMAIN+href.split('#',1)[0]
+                if el.get('item')!=expected:
+                    print('CRUMB URL', p.name, el.get('item'), expected)
+                    bad=True
+            elif canonical and index==len(elements)-1:
+                if el.get('item')!=canonical.group(1):
+                    print('CRUMB CANONICAL', p.name, el.get('item'), canonical.group(1))
+                    bad=True
+            elif p.name!='404.html' or index!=len(elements)-1 or 'item' in el:
+                print('CRUMB ITEM', p.name, index, el)
+                bad=True
+    if p.name in ('contact.html','404.html'):
+        if services or any(g.get('@type')=='Offer' or 'offers' in g for g in graphs):
+            print('UNEXPECTED OFFER', p.name)
+            bad=True
+    else:
+        if len(services)!=1:
+            print('SERVICE COUNT', p.name, len(services))
+            bad=True
+        else:
+            offer=services[0].get('offers')
+            if not isinstance(offer, dict) or offer.get('@type')!='Offer':
+                print('MISSING OFFER', p.name)
+                bad=True
+            elif offer.get('name')!='Free quote' or offer.get('description')!=OFFER_DESCRIPTION or offer.get('url')!=DOMAIN+'/contact':
+                print('OFFER TEXT', p.name)
+                bad=True
+            elif any(key in offer for key in ('price','priceCurrency','lowPrice','highPrice')):
+                print('OFFER PRICE', p.name)
+                bad=True
+    if offers:
+        print('TOPLEVEL OFFER', p.name)
+        bad=True
+    if p.name=='junk-removal-service-areas-springfield-mo.html':
+        if '<h2>Towns we cover</h2>' not in t:
+            print('MISSING TOWNS H2')
+            bad=True
+        h2=t.find('<h2>Towns we cover</h2>')
+        grid=t.find('<div class="wrap grid">', h2)
+        h3=t.find('<h3>', h2)
+        if not (0<=h2<grid<h3):
+            print('TOWNS HEADING ORDER', h2, grid, h3)
+            bad=True
 for label, vals in (('title', titles), ('h1', h1s)):
     dup=[k for k,v in collections.Counter(vals).items() if v>1]
     if dup:
@@ -248,7 +327,7 @@ for label, vals in (('title', titles), ('h1', h1s)):
         bad=True
 if bad:
     sys.exit(1)
-print('unique titles and h1s; JSON-LD parses')
+print('unique titles and h1s; JSON-LD parses; offers and breadcrumbs match the pages')
 PY
 if [ $? -eq 0 ]; then ok "unique titles, H1s, valid JSON-LD"; else bad "duplicate titles/H1s or bad JSON-LD"; fi
 

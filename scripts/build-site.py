@@ -128,6 +128,29 @@ def business_ld():
     }
 
 
+def absolute_url(href):
+    path = href.split("#", 1)[0]
+    if path.startswith("http://") or path.startswith("https://"):
+        return path
+    if path == "/":
+        return DOMAIN + "/"
+    return DOMAIN + path
+
+
+def offer_ld():
+    """Honest quote offer. No price, currency, or claim that the form books the job."""
+    return {
+        "@type": "Offer",
+        "name": "Free quote",
+        "description": (
+            "Request a free quote by phone or the quote form. This site does not publish a price list. "
+            "Volume, weight, material, and access change the price. Sending the form does not book the job. "
+            "The job is booked when you approve the quote."
+        ),
+        "url": DOMAIN + "/contact",
+    }
+
+
 def service_ld(page):
     href = page["href"]
     canonical = DOMAIN + "/" if href == "/" else DOMAIN + href
@@ -141,7 +164,33 @@ def service_ld(page):
         "provider": {"@id": DOMAIN + "/#business"},
         "areaServed": area_served_ld(),
         "description": page["description"],
+        "offers": offer_ld(),
     }
+
+
+def breadcrumb_ld(trail):
+    """trail is (name, url or None) in visible crumb order. None omits item."""
+    elements = []
+    for position, (name, url) in enumerate(trail, start=1):
+        entry = {"@type": "ListItem", "position": position, "name": name}
+        if url:
+            entry["item"] = url
+        elements.append(entry)
+    return {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": elements,
+    }
+
+
+def page_breadcrumb_trail(page):
+    if page["href"] == "/":
+        return []
+    trail = [("Home", DOMAIN + "/")]
+    for href, label in page.get("parents") or []:
+        trail.append((label, absolute_url(href)))
+    trail.append((page["crumb"], absolute_url(page["href"])))
+    return trail
 
 
 def faq_subject(page):
@@ -355,6 +404,13 @@ def render(page):
 {json_ld(service_ld(page))}
 </script>
 """
+    breadcrumb_script = ""
+    trail = page_breadcrumb_trail(page)
+    if trail:
+        breadcrumb_script = f"""<script type="application/ld+json">
+{json_ld(breadcrumb_ld(trail))}
+</script>
+"""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -383,7 +439,7 @@ def render(page):
 {service_script}<script type="application/ld+json">
 {json_ld(faq_ld(faqs))}
 </script>
-</head>
+{breadcrumb_script}</head>
 <body>
 {GTM_BODY}
 <a class="skip" href="#main">Skip to content</a>
@@ -1994,6 +2050,9 @@ def pages():
             ],
             "body": """
 <section>
+<div class="wrap">
+<h2>Towns we cover</h2>
+</div>
 <div class="wrap grid">
 <article class="card"><h3>Springfield, MO</h3><p>Our home base for junk removal. Homes, rentals, businesses, and job sites across Springfield.</p></article>
 <article class="card"><h3><a href="/junk-removal-battlefield-mo">Battlefield, MO</a></h3><p>Battlefield junk removal covers the southwest Springfield metro. We haul household junk, cleanouts, commercial debris, yard waste, sheds, and hot tubs in Battlefield.</p></article>
@@ -2432,6 +2491,9 @@ def render_404():
 <script type="application/ld+json">
 {json_ld(business_ld())}
 </script>
+<script type="application/ld+json">
+{json_ld(breadcrumb_ld([("Home", DOMAIN + "/"), ("Page not found", None)]))}
+</script>
 </head>
 <body>
 {GTM_BODY}
@@ -2520,6 +2582,22 @@ def main():
             raise SystemExit(f"{page['file']} missing Service schema")
         if not page.get("service_schema", True) and '"@type": "Service"' in html_out:
             raise SystemExit(f"{page['file']} should not have Service schema")
+        if page.get("service_schema", True):
+            if '"name": "Free quote"' not in html_out:
+                raise SystemExit(f"{page['file']} missing Free quote offer")
+            if '"price"' in html_out or '"priceCurrency"' in html_out:
+                raise SystemExit(f"{page['file']} must not publish a price")
+        else:
+            if '"@type": "Offer"' in html_out:
+                raise SystemExit(f"{page['file']} should not have an Offer")
+        if page["href"] == "/":
+            if "BreadcrumbList" in html_out:
+                raise SystemExit("homepage must not have BreadcrumbList")
+        elif '"@type": "BreadcrumbList"' not in html_out:
+            raise SystemExit(f"{page['file']} missing BreadcrumbList")
+        if page["file"] == "junk-removal-service-areas-springfield-mo.html":
+            if "<h2>Towns we cover</h2>" not in html_out:
+                raise SystemExit("service area page missing Towns we cover heading")
         for city in ("Strafford", "Rogersville", "Springfield", "Nixa", "Ozark", "Republic", "Battlefield", "Willard"):
             if city not in html_out:
                 raise SystemExit(f"{page['file']} missing areaServed city {city}")
@@ -2540,6 +2618,10 @@ def main():
     not_found = render_404()
     if not_found.count("<h1>") != 1 or "noindex" not in not_found or 'rel="canonical"' in not_found:
         raise SystemExit("404.html must have one H1, noindex, and no canonical")
+    if '"@type": "BreadcrumbList"' not in not_found or '"name": "Page not found"' not in not_found:
+        raise SystemExit("404.html missing breadcrumb JSON-LD")
+    if '"@type": "Service"' in not_found or '"@type": "Offer"' in not_found:
+        raise SystemExit("404.html should not have Service or Offer")
     with open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8") as handle:
         handle.write(not_found)
     keep.add("404.html")
