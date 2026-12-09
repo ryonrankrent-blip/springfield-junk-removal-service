@@ -258,7 +258,7 @@ PAGE_SCRIPT = r"""<script>
 
     document.getElementById("estimate-range").textContent = rangeText(result.low, result.high);
     document.getElementById("estimate-plain").textContent =
-      "About " + money(result.low) + " to " + money(result.high) + ". Rough estimate, not a quote.";
+      "About " + money(result.low) + " to " + money(result.high) + ".";
 
     var list = document.getElementById("estimate-breakdown");
     list.replaceChildren();
@@ -466,7 +466,8 @@ def estimator_body():
 <div id="estimate-result" class="panel estimate-panel" aria-live="polite" aria-atomic="true" tabindex="-1">
 <p class="kicker">Rough estimate, not a quote</p>
 <p class="estimate-range" id="estimate-range">$75–$150</p>
-<p id="estimate-plain">About $75 to $150 for a minimum load. Rough estimate, not a quote.</p>
+<p class="estimate-disclaimer" id="estimate-disclaimer">This is a rough estimate based on typical national prices, not a quote. Your actual price depends on the job, so <a href="tel:4172425370">call</a> or <a href="#quote">request a free quote</a>.</p>
+<p id="estimate-plain">About $75 to $150 for a minimum load.</p>
 <p class="kicker" id="breakdown-label">Breakdown</p>
 <ul id="estimate-breakdown" aria-labelledby="breakdown-label">
 <li>Minimum (about 1/8 load): $75–$150</li>
