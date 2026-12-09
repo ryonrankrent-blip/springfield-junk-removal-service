@@ -1,6 +1,6 @@
 # Springfield Junk Removal Service
 
-> Private junk removal company in Springfield, Missouri. We haul household junk, cleanouts, commercial junk, construction debris, yard waste, sheds, and hot tubs. Call for a quote. No published street address and no published price list.
+> Private junk removal company in Springfield, Missouri. We haul household junk, cleanouts, commercial junk, construction debris, yard waste, sheds, and hot tubs. Call for a quote. No published street address and no company price list. The cost estimator shows published national ranges and is not a quote.
 
 ## Contact
 
@@ -47,6 +47,7 @@ Springfield, Nixa, Ozark, Republic, Battlefield, Willard, Strafford, and Rogersv
 - [Junk removal in Republic, MO](https://springfieldjunkremovalservice.com/junk-removal-republic-mo): Greene County, west of Springfield. Homes, rentals, and remodel debris.
 - [Junk removal in Willard, MO](https://springfieldjunkremovalservice.com/junk-removal-willard-mo): Greene County, northwest of Springfield. Homes, rentals, and cleanouts.
 - [Cost and FAQ](https://springfieldjunkremovalservice.com/junk-removal-cost-springfield-mo): Call for a quote. What changes the price. How a pickup works.
+- [Cost estimator](https://springfieldjunkremovalservice.com/junk-removal-cost-estimator): Rough national range by truck load. Not a quote and not this company's price list.
 - [Junk pickup or drop-off](https://springfieldjunkremovalservice.com/springfield-junk-disposal-guide): Pickup is the service. City drop-off pages are linked for people who haul junk themselves. The URL is unchanged.
 - [Contact](https://springfieldjunkremovalservice.com/contact): Phone and quote form.
 
@@ -56,4 +57,4 @@ Hazardous waste, asbestos, fuel, ammunition, and medical waste.
 
 ## Do not invent
 
-This file does not state a street address, a license number, years in business, reviews, ratings, or prices. Those details are not published here.
+This file does not state a street address, a license number, years in business, reviews, or ratings. It does not state this company's prices. The cost estimator uses published national ranges and labels the result as a rough estimate, not a quote.

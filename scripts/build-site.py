@@ -11,6 +11,7 @@ import os
 import re
 import shutil
 
+from estimator_page import estimator_page
 from longtail_pages import longtail_pages
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -63,6 +64,7 @@ NAV = [
     ("/yard-waste-removal-springfield-mo", "Yard & Outdoor", "yard-waste-removal-springfield-mo.html"),
     ("/junk-removal-service-areas-springfield-mo", "Service Area", "junk-removal-service-areas-springfield-mo.html"),
     ("/junk-removal-cost-springfield-mo", "Cost & FAQ", "junk-removal-cost-springfield-mo.html"),
+    ("/junk-removal-cost-estimator", "Cost Estimator", "junk-removal-cost-estimator.html"),
     ("/springfield-junk-disposal-guide", "Pickup or Drop-Off", "springfield-junk-disposal-guide.html"),
     ("/contact", "Contact", "contact.html"),
 ]
@@ -411,6 +413,28 @@ def render(page):
 {json_ld(breadcrumb_ld(trail))}
 </script>
 """
+    extra_ld = ""
+    for obj in page.get("extra_ld") or []:
+        extra_ld += "<script type=\"application/ld+json\">\n" + json_ld(obj) + "\n</script>\n"
+    related = related_section(page)
+    quote = f"""
+<section>
+<div class="wrap split">
+<div>
+<h2>{esc(page["quote_heading"])}</h2>
+{page["quote_copy"]}
+</div>
+{quote_box(page["service"], page.get("market", "Springfield, MO"))}
+</div>
+</section>
+"""
+    after = page.get("after_quote") or ""
+    if page.get("quote_before_related"):
+        middle = quote + after + related
+    else:
+        middle = related + quote + after
+    page_script = page.get("page_script") or ""
+    script_html = ("\n" + page_script) if page_script else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -439,7 +463,7 @@ def render(page):
 {service_script}<script type="application/ld+json">
 {json_ld(faq_ld(faqs))}
 </script>
-{breadcrumb_script}</head>
+{extra_ld}{breadcrumb_script}</head>
 <body>
 {GTM_BODY}
 <a class="skip" href="#main">Skip to content</a>
@@ -468,17 +492,7 @@ def render(page):
 </div>
 </section>
 {page["body"]}
-{related_section(page)}
-<section>
-<div class="wrap split">
-<div>
-<h2>{esc(page["quote_heading"])}</h2>
-{page["quote_copy"]}
-</div>
-{quote_box(page["service"], page.get("market", "Springfield, MO"))}
-</div>
-</section>
-<section>
+{middle}<section>
 <div class="wrap">
 <h2>Questions</h2>
 {faq_html(faqs)}
@@ -486,7 +500,7 @@ def render(page):
 </section>
 </main>
 {footer_html()}
-<script src="/analytics-events.js"></script>
+<script src="/analytics-events.js"></script>{script_html}
 </body>
 </html>
 """
@@ -1151,6 +1165,7 @@ def dedicated_pages(phone):
         {
             "file": "junk-removal-springfield-mo.html",
             "href": "/junk-removal-springfield-mo",
+            "lastmod": "2026-12-09",
             "dedicated": True,
             "crumb": "Junk removal",
             "nav_href": "/",
@@ -1179,7 +1194,7 @@ def dedicated_pages(phone):
 <section>
 <div class="wrap">
 <h2>A Springfield pickup, not a drop-off</h2>
-<p>This page is for a pickup at a Springfield address. City drop-off sites are a different choice, and their fees are not our price. Those links are on the <a href="/springfield-junk-disposal-guide">pickup or drop-off page</a>. Call {phone} if you want the junk loaded and hauled. <a href="/junk-removal-cost-springfield-mo">What changes the quote</a>.</p>
+<p>This page is for a pickup at a Springfield address. City drop-off sites are a different choice, and their fees are not our price. Those links are on the <a href="/springfield-junk-disposal-guide">pickup or drop-off page</a>. Call {phone} if you want the junk loaded and hauled. <a href="/junk-removal-cost-springfield-mo">What changes the quote</a>. A rough national range, not a quote, is on the <a href="/junk-removal-cost-estimator">cost estimator</a>.</p>
 </div>
 </section>
 <section>
@@ -1201,6 +1216,7 @@ def dedicated_pages(phone):
         {
             "file": "junk-removal-services-springfield-mo.html",
             "href": "/junk-removal-services-springfield-mo",
+            "lastmod": "2026-12-09",
             "dedicated": True,
             "crumb": "Services",
             "nav_href": "/",
@@ -1218,7 +1234,7 @@ def dedicated_pages(phone):
                 ),
                 (
                     "Do you publish prices for each service?",
-                    "No. Every service is a quote from the amount, the weight, the material, and the access. We do not publish a price list.",
+                    'No. Every service is a quote from the amount, the weight, the material, and the access. We do not publish a price list. The <a href="/junk-removal-cost-estimator">cost estimator</a> shows published national ranges. It is not our quote.',
                 ),
                 (
                     "Where do you offer these services?",
@@ -1245,7 +1261,7 @@ def dedicated_pages(phone):
 <section>
 <div class="wrap">
 <h2>Timing, towns, and the quote</h2>
-<p>If you need a day named, use <a href="/same-day-junk-removal-springfield-mo">same-day junk removal</a>. We do not promise same-day service. Towns outside Springfield are on the <a href="/junk-removal-service-areas-springfield-mo">service area</a> page. The price is a quote. <a href="/junk-removal-cost-springfield-mo">What changes the price</a>.</p>
+<p>If you need a day named, use <a href="/same-day-junk-removal-springfield-mo">same-day junk removal</a>. We do not promise same-day service. Towns outside Springfield are on the <a href="/junk-removal-service-areas-springfield-mo">service area</a> page. The price is a quote. <a href="/junk-removal-cost-springfield-mo">What changes the price</a>. A rough national range is on the <a href="/junk-removal-cost-estimator">cost estimator</a>.</p>
 </div>
 </section>
 """,
@@ -1670,6 +1686,7 @@ def pages():
         {
             "file": "index.html",
             "href": "/",
+            "lastmod": "2026-12-09",
             "crumb": "Home",
             "title": "Junk Removal Springfield, MO | Call for a Quote",
             "description": "Junk Removal Springfield, MO. We haul furniture, appliances, apartment cleanouts, and garage cleanouts. Call (417) 242-5370 or request a quote.",
@@ -1754,7 +1771,7 @@ def pages():
 <h2>How a pickup works</h2>
 <ol class="steps">
 <li><strong>Call or send the form.</strong> Tell us the items, the amount, and the town.</li>
-<li><strong>We quote the job.</strong> You decide whether to book it. <a href="/junk-removal-cost-springfield-mo">What changes the price</a>.</li>
+<li><strong>We quote the job.</strong> You decide whether to book it. <a href="/junk-removal-cost-springfield-mo">What changes the price</a>. A planning range is on the <a href="/junk-removal-cost-estimator">cost estimator</a>.</li>
 <li><strong>We load it and haul it away.</strong> You do not need to drag it to the curb. We do the carrying.</li>
 </ol>
 </div>
@@ -1763,7 +1780,7 @@ def pages():
 <div class="wrap">
 <h2>What a Springfield load usually includes</h2>
 <p>A typical call is household junk that no longer fits the house: a couch, a mattress, a dresser, boxes from a closet, and a refrigerator the new one replaced. We also empty garages that have turned into storage, and we clear houses when a family is deciding what leaves after a move or a death. Furniture details are on the <a href="/furniture-removal-springfield-mo">furniture removal</a> page, including couches, sofas, and sectionals. Mattresses are on the <a href="/mattress-removal-springfield-mo">mattress removal</a> page. Refrigerators, washers, and dryers are on the <a href="/appliance-removal-springfield-mo">appliance removal</a> page. Bagged trash that will not fit the cart is <a href="/trash-removal-springfield-mo">trash removal</a>, and it is not city cart service.</p>
-<p>Pricing depends on volume first. A single couch by the door and a garage packed to the rafters are not the same job. Weight, stairs, and a long carry change the labor. Name a mattress or an appliance if it is part of the pile. We do not publish a price list. The factor table is on the <a href="/junk-removal-cost-springfield-mo">junk removal cost</a> page. The item-by-item list, separate from this page, is <a href="/junk-removal-services-springfield-mo">junk removal services</a>. A street-address request can also start on <a href="/junk-removal-springfield-mo">junk removal in Springfield</a>.</p>
+<p>Pricing depends on volume first. A single couch by the door and a garage packed to the rafters are not the same job. Weight, stairs, and a long carry change the labor. Name a mattress or an appliance if it is part of the pile. We do not publish a price list. A rough national range, not a quote, is on the <a href="/junk-removal-cost-estimator">junk removal cost estimator</a>. The factor table is on the <a href="/junk-removal-cost-springfield-mo">junk removal cost</a> page. The item-by-item list, separate from this page, is <a href="/junk-removal-services-springfield-mo">junk removal services</a>. A street-address request can also start on <a href="/junk-removal-springfield-mo">junk removal in Springfield</a>.</p>
 </div>
 </section>
 <section>
@@ -2073,11 +2090,12 @@ def pages():
         {
             "file": "junk-removal-cost-springfield-mo.html",
             "href": "/junk-removal-cost-springfield-mo",
+            "lastmod": "2026-12-09",
             "crumb": "Cost & FAQ",
             "title": "Junk Removal Cost in Springfield, MO | Call for a Quote",
             "description": "Junk removal cost in Springfield, MO depends on volume, weight, material, and access. Call (417) 242-5370 for a quote. No published price list.",
             "h1": "Junk Removal Cost in Springfield, MO",
-            "lede": f"We do not publish junk removal prices. Call {phone} and we will quote your job in Springfield, MO. The quote is based on the load in front of us, not a city fee chart.",
+            "lede": f"We do not publish our own junk removal prices. The <a href=\"/junk-removal-cost-estimator\">cost estimator</a> shows a rough national range, and it is not a quote. Call {phone} and we will quote your job in Springfield, MO from the load in front of us, not from a city fee chart.",
             "service": "Other",
             "quote_heading": "Get the quote for your load",
             "quote_copy": "<p>Photos help. So does a plain list: item types, amount, stairs, and anything heavy or hazardous.</p>",
@@ -2088,7 +2106,7 @@ def pages():
                 ),
                 (
                     "Why is there no junk removal price list?",
-                    "A couch by the door and a house full of junk are different jobs. We quote after you tell us what you have.",
+                    'A couch by the door and a house full of junk are different jobs. We quote after you tell us what you have. The <a href="/junk-removal-cost-estimator">cost estimator</a> shows published national ranges. It is not our price list and it is not a quote.',
                 ),
                 (
                     "Do Springfield landfill fees change the price?",
@@ -2107,7 +2125,7 @@ def pages():
 <section>
 <div class="wrap">
 <h2>Price factors, before the explanation</h2>
-<p>We do not publish dollar amounts. These are the factors we ask about when you call <a href="tel:4172425370">(417) 242-5370</a>. A mattress or an appliance on top of other junk is its own line, not a guess.</p>
+<p>This table does not list our prices. For a rough national range before you call, use the <a href="/junk-removal-cost-estimator">junk removal cost estimator</a>. It is not a quote. A mattress or an appliance on top of other junk is its own line, not a guess.</p>
 <table class="factor-table">
 <caption>What changes a Springfield junk removal quote</caption>
 <thead>
@@ -2192,6 +2210,7 @@ def pages():
         {
             "file": "springfield-junk-disposal-guide.html",
             "href": "/springfield-junk-disposal-guide",
+            "lastmod": "2026-12-09",
             "crumb": "Pickup or drop-off",
             "title": "Junk Pickup in Springfield, MO | Or You Drop Off",
             "description": "We pick up junk in Springfield, MO. If you would rather drop it off, the city sites are linked here. Call (417) 242-5370 for a pickup quote.",
@@ -2246,7 +2265,7 @@ def pages():
 <li><a href="https://www.springfieldmo.gov/5939/Mattress-Recycling">Mattress recycling</a> for the city's mattress program.</li>
 <li><a href="https://dnr.mo.gov/waste-recycling/reduce-reuse-recycle/what-to-do-with-specific/household-hazardous">Missouri DNR household hazardous waste</a>.</li>
 </ul>
-<p>A pickup quote is not a city tipping fee. <a href="/junk-removal-cost-springfield-mo">What changes the price</a>. Yard loads are on the <a href="/yard-waste-removal-springfield-mo">yard waste</a> page. Towns outside Springfield are on the <a href="/junk-removal-service-areas-springfield-mo">service area</a> page.</p>
+<p>A pickup quote is not a city tipping fee. <a href="/junk-removal-cost-springfield-mo">What changes the price</a>. A rough national range, not a quote, is on the <a href="/junk-removal-cost-estimator">cost estimator</a>. Yard loads are on the <a href="/yard-waste-removal-springfield-mo">yard waste</a> page. Towns outside Springfield are on the <a href="/junk-removal-service-areas-springfield-mo">service area</a> page.</p>
 </div>
 </section>
 <section>
@@ -2261,6 +2280,8 @@ def pages():
         },
     ]
     extra = {page["file"]: page for page in dedicated_pages(phone)}
+    estimate = estimator_page(phone)
+    extra[estimate["file"]] = estimate
     after = {
         "index.html": [
             "junk-removal-springfield-mo.html",
@@ -2291,6 +2312,9 @@ def pages():
         "yard-waste-removal-springfield-mo.html": [
             "shed-removal-springfield-mo.html",
             "hot-tub-removal-springfield-mo.html",
+        ],
+        "junk-removal-cost-springfield-mo.html": [
+            "junk-removal-cost-estimator.html",
         ],
         "junk-removal-service-areas-springfield-mo.html": [
             "junk-removal-battlefield-mo.html",
@@ -2334,7 +2358,8 @@ def write_sitemap(page_list):
     urls = []
     for page in page_list:
         loc = DOMAIN + "/" if page["href"] == "/" else DOMAIN + page["href"]
-        urls.append(f"  <url><loc>{loc}</loc><lastmod>{LASTMOD}</lastmod></url>")
+        lastmod = page.get("lastmod", LASTMOD)
+        urls.append(f"  <url><loc>{loc}</loc><lastmod>{lastmod}</lastmod></url>")
     body = """<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 %s
@@ -2400,7 +2425,7 @@ Sitemap: https://springfieldjunkremovalservice.com/sitemap.xml
 def write_llms():
     text = """# Springfield Junk Removal Service
 
-> Private junk removal company in Springfield, Missouri. We haul household junk, cleanouts, commercial junk, construction debris, yard waste, sheds, and hot tubs. Call for a quote. No published street address and no published price list.
+> Private junk removal company in Springfield, Missouri. We haul household junk, cleanouts, commercial junk, construction debris, yard waste, sheds, and hot tubs. Call for a quote. No published street address and no company price list. The cost estimator shows published national ranges and is not a quote.
 
 ## Contact
 
@@ -2447,6 +2472,7 @@ Springfield, Nixa, Ozark, Republic, Battlefield, Willard, Strafford, and Rogersv
 - [Junk removal in Republic, MO](https://springfieldjunkremovalservice.com/junk-removal-republic-mo): Greene County, west of Springfield. Homes, rentals, and remodel debris.
 - [Junk removal in Willard, MO](https://springfieldjunkremovalservice.com/junk-removal-willard-mo): Greene County, northwest of Springfield. Homes, rentals, and cleanouts.
 - [Cost and FAQ](https://springfieldjunkremovalservice.com/junk-removal-cost-springfield-mo): Call for a quote. What changes the price. How a pickup works.
+- [Cost estimator](https://springfieldjunkremovalservice.com/junk-removal-cost-estimator): Rough national range by truck load. Not a quote and not this company's price list.
 - [Junk pickup or drop-off](https://springfieldjunkremovalservice.com/springfield-junk-disposal-guide): Pickup is the service. City drop-off pages are linked for people who haul junk themselves. The URL is unchanged.
 - [Contact](https://springfieldjunkremovalservice.com/contact): Phone and quote form.
 
@@ -2456,7 +2482,7 @@ Hazardous waste, asbestos, fuel, ammunition, and medical waste.
 
 ## Do not invent
 
-This file does not state a street address, a license number, years in business, reviews, ratings, or prices. Those details are not published here.
+This file does not state a street address, a license number, years in business, reviews, or ratings. It does not state this company's prices. The cost estimator uses published national ranges and labels the result as a rough estimate, not a quote.
 """
     with open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8") as handle:
         handle.write(text)
@@ -2533,7 +2559,7 @@ def render_404():
 <li><a href="/commercial-junk-removal-springfield-mo">Commercial junk</a>, <a href="/office-cleanout-springfield-mo">office cleanout</a>, and <a href="/construction-debris-removal-springfield-mo">construction debris</a></li>
 <li><a href="/yard-waste-removal-springfield-mo">Yard waste</a>, <a href="/shed-removal-springfield-mo">shed removal</a>, and <a href="/hot-tub-removal-springfield-mo">hot tub removal</a></li>
 <li><a href="/junk-removal-service-areas-springfield-mo">Service area</a>, including <a href="/junk-removal-battlefield-mo">Battlefield</a>, <a href="/junk-removal-nixa-mo">Nixa</a>, <a href="/junk-removal-ozark-mo">Ozark</a>, <a href="/junk-removal-republic-mo">Republic</a>, and <a href="/junk-removal-willard-mo">Willard</a></li>
-<li><a href="/junk-removal-cost-springfield-mo">Cost and FAQ</a></li>
+<li><a href="/junk-removal-cost-springfield-mo">Cost and FAQ</a> and the <a href="/junk-removal-cost-estimator">cost estimator</a></li>
 <li><a href="/springfield-junk-disposal-guide">Pickup or drop-off</a></li>
 <li><a href="/contact">Contact</a></li>
 </ul>

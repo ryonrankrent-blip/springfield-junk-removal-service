@@ -12,7 +12,7 @@ Static business site for junk removal in Springfield, MO. Cloudflare Pages deplo
 
 ## Pages
 
-Thirty-four public URLs, plus `404.html` for unknown paths. Retired URLs 301 in `_redirects`. These paths are real pages and must not be redirected: apartment, estate, house, garage, storage-unit, basement, attic, eviction, and hoarder cleanouts; office cleanout; furniture, mattress, appliance, trash, same-day, and hot tub removal; `/junk-removal-springfield-mo` and `/junk-removal-services-springfield-mo`; shed removal; construction debris; Battlefield, Nixa, Ozark, Republic, and Willard.
+Thirty-five public URLs, plus `404.html` for unknown paths. Retired URLs 301 in `_redirects`. These paths are real pages and must not be redirected: apartment, estate, house, garage, storage-unit, basement, attic, eviction, and hoarder cleanouts; office cleanout; furniture, mattress, appliance, trash, same-day, and hot tub removal; `/junk-removal-springfield-mo` and `/junk-removal-services-springfield-mo`; shed removal; construction debris; Battlefield, Nixa, Ozark, Republic, and Willard.
 
 - `/` — Junk Removal in Springfield, MO
 - `/junk-removal-springfield-mo`
@@ -46,6 +46,7 @@ Thirty-four public URLs, plus `404.html` for unknown paths. Retired URLs 301 in 
 - `/junk-removal-republic-mo`
 - `/junk-removal-willard-mo`
 - `/junk-removal-cost-springfield-mo`
+- `/junk-removal-cost-estimator`
 - `/springfield-junk-disposal-guide`
 - `/contact`
 
