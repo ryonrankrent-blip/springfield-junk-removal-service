@@ -32,6 +32,7 @@ EXPECTED_HTML=(
   junk-removal-republic-mo.html
   junk-removal-willard-mo.html
   junk-removal-cost-springfield-mo.html
+  junk-removal-cost-estimator.html
   springfield-junk-disposal-guide.html
   contact.html
   junk-removal-springfield-mo.html
@@ -54,7 +55,7 @@ EXPECTED_HTML=(
 echo
 echo "--- Page inventory ---"
 HTML_COUNT=$(ls -1 *.html 2>/dev/null | wc -l | tr -d ' ')
-if [ "$HTML_COUNT" -eq 35 ]; then ok "35 HTML pages"; else bad "Expected 35 HTML pages, found $HTML_COUNT"; fi
+if [ "$HTML_COUNT" -eq 36 ]; then ok "36 HTML pages"; else bad "Expected 36 HTML pages, found $HTML_COUNT"; fi
 for f in "${EXPECTED_HTML[@]}"; do
   if [ -f "$f" ]; then ok "present $f"; else bad "missing $f"; fi
 done
@@ -62,7 +63,7 @@ done
 echo
 echo "--- Sitemap, robots, llms, redirects ---"
 SITEMAP_COUNT=$(grep -c '<loc>' sitemap.xml || true)
-if [ "$SITEMAP_COUNT" -eq 34 ]; then ok "sitemap has 34 URLs"; else bad "sitemap has $SITEMAP_COUNT URLs"; fi
+if [ "$SITEMAP_COUNT" -eq 35 ]; then ok "sitemap has 35 URLs"; else bad "sitemap has $SITEMAP_COUNT URLs"; fi
 if grep -q '404.html' sitemap.xml; then bad "sitemap includes 404"; else ok "sitemap omits 404"; fi
 if grep -q 'Allow: /' robots.txt && grep -q 'sitemap.xml' robots.txt; then
   ok "robots.txt allows crawling and lists the sitemap"
