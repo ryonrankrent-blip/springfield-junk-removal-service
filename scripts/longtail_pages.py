@@ -115,7 +115,7 @@ def _basement(phone, cleanouts, cleanout_service):
         "parents": cleanouts,
         "nav_href": "/cleanouts-springfield-mo",
         "crumb": "Basement cleanout",
-        "title": "Basement Cleanout in Springfield, MO",
+        "title": "Basement Cleanout in Springfield, MO | Junk Hauled Out",
         "description": "Basement cleanouts in Springfield, MO for stored junk, old furniture, and wet-damaged items. Call (417) 242-5370 for a quote.",
         "h1": "Basement Cleanout in Springfield, MO",
         "lede": (
@@ -180,7 +180,7 @@ def _basement(phone, cleanouts, cleanout_service):
 <section>
 <div class="wrap">
 <h2>Basement, garage, or attic</h2>
-<p>If the overflow is in the garage instead of under the house, use the <a href="/garage-cleanout-springfield-mo">garage cleanout</a> page. Boxes above the ceiling, reached by a pull-down ladder, are an <a href="/attic-cleanout-springfield-mo">attic cleanout</a>. A rented unit off the property is a <a href="/storage-unit-cleanout-springfield-mo">storage unit cleanout</a>. You can book more than one space on the same visit if you describe each space. The <a href="/cleanouts-springfield-mo">cleanouts</a> page lists the other property types, including estates and apartments.</p>
+<p>If the overflow is in the garage instead of under the house, use the <a href="/garage-cleanout-springfield-mo">garage junk removal</a> page. Boxes above the ceiling, reached by a pull-down ladder, are an <a href="/attic-cleanout-springfield-mo">attic cleanout</a>. A rented unit off the property is a <a href="/storage-unit-cleanout-springfield-mo">storage unit cleanout</a>. You can book more than one space on the same visit if you describe each space. The <a href="/cleanouts-springfield-mo">cleanouts</a> page lists the other property types, including estates and apartments.</p>
 </div>
 </section>
 """,
@@ -260,7 +260,7 @@ def _attic(phone, cleanouts, cleanout_service):
 <section>
 <div class="wrap">
 <h2>How an attic fits the other cleanouts</h2>
-<p>Garages, basements, and attics are the three places Springfield houses hide storage. The <a href="/garage-cleanout-springfield-mo">garage cleanout</a> page is the bay at ground level. The <a href="/basement-cleanout-springfield-mo">basement cleanout</a> page is below grade. A unit you rent off site is a <a href="/storage-unit-cleanout-springfield-mo">storage unit cleanout</a>. If the whole house is being emptied, including the attic, start with <a href="/house-cleanout-springfield-mo">house cleanout</a> or <a href="/estate-cleanout-springfield-mo">estate cleanout</a> and mention the attic so it is not left out of the volume. All of those links sit on the <a href="/cleanouts-springfield-mo">cleanouts</a> hub.</p>
+<p>Garages, basements, and attics are the three places Springfield houses hide storage. The <a href="/garage-cleanout-springfield-mo">garage junk removal</a> page is the bay at ground level. The <a href="/basement-cleanout-springfield-mo">basement cleanout</a> page is below grade. A unit you rent off site is a <a href="/storage-unit-cleanout-springfield-mo">storage unit cleanout</a>. If the whole house is being emptied, including the attic, start with <a href="/house-cleanout-springfield-mo">house cleanout</a> or <a href="/estate-cleanout-springfield-mo">estate cleanout</a> and mention the attic so it is not left out of the volume. All of those links sit on the <a href="/cleanouts-springfield-mo">cleanouts</a> hub.</p>
 </div>
 </section>
 """,

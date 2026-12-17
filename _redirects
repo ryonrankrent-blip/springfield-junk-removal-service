@@ -3,7 +3,8 @@
 # Restored pages are real HTML and must stay out of this file:
 # apartment, estate, house, garage, eviction, and hoarder cleanouts;
 # furniture, mattress, appliance, trash, same-day, and hot tub removal;
-# junk-removal-springfield-mo and junk-removal-services-springfield-mo;
+# junk-removal-services-springfield-mo;
+# junk-removal-springfield-mo 301s to /;
 # shed removal; construction debris;
 # Battlefield; Nixa; Ozark; Republic; Willard.
 
@@ -25,3 +26,6 @@
 /junk-removal-guides-springfield-mo /springfield-junk-disposal-guide 301
 /junk-removal-guides-springfield-mo.html /springfield-junk-disposal-guide 301
 /junk-removal-guides-springfield-mo/ /springfield-junk-disposal-guide 301
+/junk-removal-springfield-mo / 301
+/junk-removal-springfield-mo.html / 301
+/junk-removal-springfield-mo/ / 301
