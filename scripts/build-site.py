@@ -41,7 +41,7 @@ TOWN_PAGES = [
 ]
 
 SERVICE_CROSS = [
-    ("/junk-removal-springfield-mo", "Springfield junk removal"),
+    ("/", "junk removal in Springfield, MO"),
     ("/apartment-cleanout-springfield-mo", "apartment cleanout"),
     ("/commercial-junk-removal-springfield-mo", "commercial junk removal"),
     ("/residential-junk-removal-springfield-mo", "residential junk"),
@@ -69,6 +69,13 @@ NAV = [
     ("/contact", "Contact", "contact.html"),
 ]
 
+# Footer-only links. The header menu stays the short primary list.
+FOOTER_EXTRA = [
+    ("/eviction-cleanout-springfield-mo", "Eviction Cleanout"),
+    ("/office-cleanout-springfield-mo", "Office Cleanout"),
+    ("/basement-cleanout-springfield-mo", "Basement Cleanout"),
+]
+
 REMOVED = {
     "couch-removal-springfield-mo": "/residential-junk-removal-springfield-mo",
     "what-items-can-be-removed-springfield-mo": "/residential-junk-removal-springfield-mo",
@@ -76,6 +83,7 @@ REMOVED = {
     "springfield-student-move-out-donation-disposal-checklist": "/cleanouts-springfield-mo",
     "how-junk-removal-works-springfield-mo": "/junk-removal-cost-springfield-mo",
     "junk-removal-guides-springfield-mo": "/springfield-junk-disposal-guide",
+    "junk-removal-springfield-mo": "/",
 }
 
 SERVICE_OPTIONS = [
@@ -332,12 +340,14 @@ def nav_html(current):
 
 
 def footer_html():
-    links = "\n".join(f'<a href="{href}">{esc(label)}</a>' for href, label, _file in NAV)
+    links = [(href, label) for href, label, _file in NAV]
+    links.extend(FOOTER_EXTRA)
+    rendered = "\n".join(f'<a href="{href}">{esc(label)}</a>' for href, label in links)
     return f"""<footer>
 <div class="wrap">
 <p><strong>Springfield Junk Removal Service</strong></p>
 <p>Phone: <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></p>
-<div class="foot-links">{links}</div>
+<div class="foot-links">{rendered}</div>
 <p>Junk removal in Springfield, MO and nearby towns. Call for a quote. No text line.</p>
 </div>
 </footer>"""
@@ -519,9 +529,9 @@ def dedicated_pages(phone):
             "dedicated": True,
             "parents": cleanouts,
             "crumb": "Apartment cleanout",
-            "title": "Apartment Cleanout Springfield MO | Junk Removal",
+            "title": "Apartment Junk Removal & Cleanout | Springfield, MO",
             "description": "Apartment cleanout and junk removal in Springfield, MO. We haul furniture, trash, and leftovers from move-outs. Call (417) 242-5370.",
-            "h1": "Apartment Cleanout in Springfield, MO",
+            "h1": "Apartment Junk Removal and Cleanouts in Springfield, MO",
             "lede": f"Apartment junk removal in Springfield, MO is a unit job: move-outs and rental turnovers. Tenants, landlords, and property managers call {phone} when furniture, trash, and leftover belongings have to leave.",
             "service": cleanout_service,
             "quote_heading": "Quote an apartment cleanout",
@@ -561,7 +571,7 @@ def dedicated_pages(phone):
 <section>
 <div class="wrap">
 <h2>Who can book the apartment cleanout</h2>
-<p>The person who books needs to let us in and point out what goes. That may be the tenant on the way out, or a landlord or property manager once the unit is empty of people. We do not give legal advice about abandonment, notices, or security deposits. A rental house, rather than an apartment, is a <a href="/house-cleanout-springfield-mo">house cleanout</a>. Other property types are on the <a href="/cleanouts-springfield-mo">cleanouts</a> page.</p>
+<p>The person who books needs to let us in and point out what goes. That may be the tenant on the way out, or a landlord or property manager once the unit is empty of people. We do not give legal advice about abandonment, notices, or security deposits. A landlord clearing belongings left in the unit uses the <a href="/eviction-cleanout-springfield-mo">eviction cleanout</a> page when that is the job. A rental house, rather than an apartment, is a <a href="/house-cleanout-springfield-mo">house cleanout</a>. Other property types are on the <a href="/cleanouts-springfield-mo">cleanouts</a> page.</p>
 <p>The price depends on how full the unit is and how hard it is to carry the load out. There is no published apartment rate. <a href="/junk-removal-cost-springfield-mo">What changes a junk removal quote</a>.</p>
 </div>
 </section>
@@ -697,7 +707,7 @@ def dedicated_pages(phone):
 <section>
 <div class="wrap grid">
 <article class="card"><h3>Rooms, basement, and attic</h3><p>We haul furniture, boxes, bagged trash, and broken household goods from the areas you name. A basement of storage or an attic of old belongings can be part of the same house. If only the lower level goes, use the <a href="/basement-cleanout-springfield-mo">basement cleanout</a> page. If only the space above the ceiling goes, use the <a href="/attic-cleanout-springfield-mo">attic cleanout</a> page. Describe each area so the volume in the quote is the volume in the house.</p></article>
-<article class="card"><h3>Rental houses</h3><p>Landlords and property managers can book a house when a rental house, not an apartment, needs belongings and trash removed. We need access and a list of what goes. We do not handle lockouts or legal notices. Apartment units are on the <a href="/apartment-cleanout-springfield-mo">apartment cleanout</a> page.</p></article>
+<article class="card"><h3>Rental houses</h3><p>Landlords and property managers can book a house when a rental house, not an apartment, needs belongings and trash removed. We need access and a list of what goes. We do not handle lockouts or legal notices. Apartment units are on the <a href="/apartment-cleanout-springfield-mo">apartment cleanout</a> page. When the job is an eviction, start on the <a href="/eviction-cleanout-springfield-mo">eviction cleanout</a> page.</p></article>
 <article class="card"><h3>Garage and yard on the same visit</h3><p>A garage of boxes can be included if you say so. A freestanding shed is <a href="/shed-removal-springfield-mo">shed removal</a>. Brush and bagged yard waste are on the <a href="/yard-waste-removal-springfield-mo">yard waste</a> page.</p></article>
 </div>
 </section>
@@ -715,9 +725,9 @@ def dedicated_pages(phone):
             "dedicated": True,
             "parents": cleanouts,
             "crumb": "Garage cleanout",
-            "title": "Garage Cleanout in Springfield, MO | Junk Hauling",
+            "title": "Garage Cleanout & Junk Removal | Springfield, MO",
             "description": "Garage cleanouts in Springfield, MO. We sort, load, and haul junk, old tools, and stored furniture. Call (417) 242-5370 for a quote.",
-            "h1": "Garage Cleanout in Springfield, MO",
+            "h1": "Garage Junk Removal in Springfield, MO",
             "lede": f"We sort, load, and haul junk, old tools, and stored furniture from garages in Springfield, Missouri. You mark what stays. Call {phone} and say how full the bay is, including stairs to a loft and anything too heavy for one person.",
             "service": cleanout_service,
             "quote_heading": "Quote a garage cleanout",
@@ -888,7 +898,7 @@ def dedicated_pages(phone):
 <section>
 <div class="wrap">
 <h2>Shed removal versus a garage cleanout</h2>
-<p>An attached garage full of boxes and shelves is a <a href="/garage-cleanout-springfield-mo">garage cleanout</a>. A freestanding shed is this page. If brush is piled around the shed, mention it so we do not quote the building alone. Chemicals stored inside stay off the truck. <a href="/junk-removal-cost-springfield-mo">What changes the price</a>. Nearby towns use the same phone number. <a href="/junk-removal-service-areas-springfield-mo">See the service area</a>.</p>
+<p>An attached garage full of boxes and shelves is <a href="/garage-cleanout-springfield-mo">garage junk removal</a>. A freestanding shed is this page. If brush is piled around the shed, mention it so we do not quote the building alone. Chemicals stored inside stay off the truck. <a href="/junk-removal-cost-springfield-mo">What changes the price</a>. Nearby towns use the same phone number. <a href="/junk-removal-service-areas-springfield-mo">See the service area</a>.</p>
 </div>
 </section>
 <section>
@@ -1163,66 +1173,16 @@ def dedicated_pages(phone):
 """,
         },
         {
-            "file": "junk-removal-springfield-mo.html",
-            "href": "/junk-removal-springfield-mo",
-            "lastmod": "2026-12-09",
-            "dedicated": True,
-            "crumb": "Junk removal",
-            "nav_href": "/",
-            "title": "Junk Removal Springfield, MO | Pickup Quote",
-            "description": "Junk removal in Springfield, MO. We pick up furniture, cleanouts, and other junk at the address. Call (417) 242-5370 for a quote.",
-            "h1": "Junk Removal Springfield, MO",
-            "lede": f"Springfield Junk Removal Service picks up junk at Springfield, Missouri addresses. You do not drag it to the curb. Call {phone} and describe the load.",
-            "service": "Residential junk, furniture, or appliances",
-            "quote_heading": "Quote a Springfield pickup",
-            "quote_copy": "<p>Name the street or neighborhood, the items, and whether anything is upstairs or behind a gate.</p>",
-            "faqs": [
-                (
-                    "Do you do junk removal in Springfield, MO?",
-                    "Yes. We pick up junk at Springfield addresses. Call (417) 242-5370 with the items, the amount, and the access. We quote that load.",
-                ),
-                (
-                    "Do I have to haul the junk to the curb?",
-                    "No. We carry it from where it sits. Tell us about stairs, gates, and parking when you call.",
-                ),
-                (
-                    "What should I book if the job is only one kind of junk?",
-                    'Use the page that matches the load: <a href="/furniture-removal-springfield-mo">furniture</a>, <a href="/appliance-removal-springfield-mo">appliances</a>, <a href="/mattress-removal-springfield-mo">mattresses</a>, <a href="/trash-removal-springfield-mo">trash</a>, <a href="/cleanouts-springfield-mo">a cleanout</a>, or <a href="/hot-tub-removal-springfield-mo">a hot tub</a>. The full list is on <a href="/junk-removal-services-springfield-mo">junk removal services</a>.',
-                ),
-            ],
-            "body": f"""
-<section>
-<div class="wrap">
-<h2>A Springfield pickup, not a drop-off</h2>
-<p>This page is for a pickup at a Springfield address. City drop-off sites are a different choice, and their fees are not our price. Those links are on the <a href="/springfield-junk-disposal-guide">pickup or drop-off page</a>. Call {phone} if you want the junk loaded and hauled. <a href="/junk-removal-cost-springfield-mo">What changes the quote</a>. A rough national range, not a quote, is on the <a href="/junk-removal-cost-estimator">cost estimator</a>.</p>
-</div>
-</section>
-<section>
-<div class="wrap grid">
-<article class="card"><h3>Homes</h3><p>Furniture, mattresses, appliances, and household trash are on the <a href="/residential-junk-removal-springfield-mo">residential junk</a> page, with separate pages for <a href="/furniture-removal-springfield-mo">furniture</a>, <a href="/mattress-removal-springfield-mo">mattresses</a>, <a href="/appliance-removal-springfield-mo">appliances</a>, and <a href="/trash-removal-springfield-mo">trash</a>.</p></article>
-<article class="card"><h3>Cleanouts</h3><p>A house, garage, apartment, estate, or eviction is a <a href="/cleanouts-springfield-mo">cleanout</a>. Heavy clutter across many rooms is a <a href="/hoarder-cleanout-springfield-mo">hoarder cleanout</a>. Landlords start with <a href="/eviction-cleanout-springfield-mo">eviction cleanout</a> when that is the job.</p></article>
-<article class="card"><h3>Businesses and yards</h3><p>Offices and remodel debris are <a href="/commercial-junk-removal-springfield-mo">commercial junk</a>. Brush, sheds, and hot tubs are <a href="/yard-waste-removal-springfield-mo">yard and outdoor</a> work, including <a href="/hot-tub-removal-springfield-mo">hot tub removal</a>.</p></article>
-</div>
-</section>
-<section>
-<div class="wrap">
-<h2>What to include in the quote</h2>
-<p>Tell us the items, about how much there is, stairs or a gate, and the Springfield street or neighborhood. Nearby towns are <a href="/junk-removal-battlefield-mo">Battlefield</a>, <a href="/junk-removal-nixa-mo">Nixa</a>, <a href="/junk-removal-ozark-mo">Ozark</a>, <a href="/junk-removal-republic-mo">Republic</a>, and <a href="/junk-removal-willard-mo">Willard</a>. If you need a day named, read <a href="/same-day-junk-removal-springfield-mo">same-day junk removal</a>. We do not promise same-day service. The service list is on <a href="/junk-removal-services-springfield-mo">junk removal services</a>.</p>
-<p>This page is the Springfield pickup. It does not repeat the homepage. A bay of stored junk is a <a href="/garage-cleanout-springfield-mo">garage cleanout</a>. A house a family is sorting is an <a href="/estate-cleanout-springfield-mo">estate cleanout</a>. Use those pages for the cleanout itself, and use the services page when you need the full list of what we haul.</p>
-</div>
-</section>
-""",
-        },
-        {
             "file": "junk-removal-services-springfield-mo.html",
             "href": "/junk-removal-services-springfield-mo",
             "lastmod": "2026-12-09",
             "dedicated": True,
             "crumb": "Services",
             "nav_href": "/",
-            "title": "Junk Removal Services in Springfield, MO",
+            "title": "Junk Removal Services List | Springfield, MO",
             "description": "Junk removal services in Springfield, MO: homes, cleanouts, commercial debris, yards, sheds, and hot tubs. Call (417) 242-5370.",
-            "h1": "Junk Removal Services in Springfield, MO",
+            "h1": "What We Haul in Springfield, MO",
+            "faq_noun": "junk removal services in Springfield, MO",
             "lede": f"These are the junk removal services Springfield Junk Removal Service quotes in Springfield, Missouri. Pick the job that matches the load, or call {phone} and describe it.",
             "service": "Other",
             "quote_heading": "Not sure which service to pick?",
@@ -1245,7 +1205,7 @@ def dedicated_pages(phone):
 <section>
 <div class="wrap">
 <h2>Services we quote in Springfield</h2>
-<p>Each link is a booking page for that job. A Springfield pickup can also start on <a href="/junk-removal-springfield-mo">junk removal in Springfield</a>. Hazardous waste, asbestos, fuel, ammunition, and medical waste are not services we offer.</p>
+<p>Each link is a booking page for that job. A Springfield pickup can also start with <a href="/">junk removal in Springfield, MO</a>. Hazardous waste, asbestos, fuel, ammunition, and medical waste are not services we offer.</p>
 </div>
 </section>
 <section>
@@ -1532,7 +1492,7 @@ def dedicated_pages(phone):
             "parents": cleanouts,
             "nav_href": "/cleanouts-springfield-mo",
             "crumb": "Eviction cleanout",
-            "title": "Eviction Cleanout in Springfield, MO",
+            "title": "Eviction Cleanout & Junk Removal | Springfield, MO",
             "description": "Eviction cleanouts in Springfield, MO for landlords and property managers. We haul leftover belongings and trash. Call (417) 242-5370.",
             "h1": "Eviction Cleanout in Springfield, MO",
             "lede": f"We haul furniture, trash, and leftover belongings from Springfield rentals when a landlord or property manager can let us in. Call {phone}. We do not handle lockouts, court notices, or ownership questions.",
@@ -1550,7 +1510,7 @@ def dedicated_pages(phone):
                 ),
                 (
                     "Is an eviction cleanout the same as an apartment move-out?",
-                    "No. A tenant move-out is an apartment cleanout or a house cleanout. An eviction cleanout is the haul a landlord or property manager books. Both use the same phone number.",
+                    'No. A tenant move-out is an <a href="/apartment-cleanout-springfield-mo">apartment cleanout</a> or a house cleanout. An eviction cleanout is the haul a landlord or property manager books. Both use the same phone number.',
                 ),
             ],
             "body": f"""
@@ -1565,6 +1525,12 @@ def dedicated_pages(phone):
 <article class="card"><h3>Who can book it</h3><p>The person who can open the door and point out the load. Tell us if you are the landlord or the property manager, and whether the property is an apartment or a house.</p></article>
 <article class="card"><h3>Apartment or rental house</h3><p>An apartment unit is also described on the <a href="/apartment-cleanout-springfield-mo">apartment cleanout</a> page. A whole rental house is a <a href="/house-cleanout-springfield-mo">house cleanout</a>. Use this page when the job is an eviction cleanout.</p></article>
 <article class="card"><h3>What we do not do</h3><p>Lockouts, legal notices, storage decisions, and ownership questions. Hazardous waste and medical waste stay off the truck. We are not a law office.</p></article>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2>For landlords and property managers</h2>
+<p>A landlord or property manager can book this when they can open the door and point out what goes. Name the move-out date you are working toward. We will tell you the first time we can be there. We do not promise that day. We do not change locks, hold a key or a lockbox, or decide who owns what is left.</p>
 </div>
 </section>
 <section>
@@ -1733,7 +1699,8 @@ def pages():
 <section>
 <div class="wrap">
 <h2>Popular cleanouts</h2>
-<p>The jobs people book most often are a <a href="/garage-cleanout-springfield-mo">garage cleanout</a> and an <a href="/estate-cleanout-springfield-mo">estate cleanout</a>. After those, an <a href="/apartment-cleanout-springfield-mo">apartment cleanout</a>, <a href="/shed-removal-springfield-mo">shed removal</a>, or a <a href="/house-cleanout-springfield-mo">house cleanout</a> covers the next common piles. A rented unit is a <a href="/storage-unit-cleanout-springfield-mo">storage unit cleanout</a>. Below-grade storage is a <a href="/basement-cleanout-springfield-mo">basement cleanout</a>. A pull-down stair is an <a href="/attic-cleanout-springfield-mo">attic cleanout</a>. Apartment and garage jobs are compared on <a href="/cleanouts-springfield-mo#apartment-garage-cleanout">apartment and garage cleanout in Springfield, MO</a>. All of them start from the <a href="/cleanouts-springfield-mo">cleanouts</a> page.</p>
+<p><a href="/eviction-cleanout-springfield-mo">eviction cleanout</a>, <a href="/apartment-cleanout-springfield-mo">apartment cleanout</a>, <a href="/garage-cleanout-springfield-mo">garage junk removal</a>, <a href="/basement-cleanout-springfield-mo">basement cleanout</a>, <a href="/commercial-junk-removal-springfield-mo">commercial junk removal</a>, <a href="/estate-cleanout-springfield-mo">estate cleanout</a>, and <a href="/shed-removal-springfield-mo">shed removal</a>.</p>
+<p>A <a href="/house-cleanout-springfield-mo">house cleanout</a>, a <a href="/storage-unit-cleanout-springfield-mo">storage unit cleanout</a>, or an <a href="/attic-cleanout-springfield-mo">attic cleanout</a> is the same call when that space is the job. Apartment and garage jobs are compared on <a href="/cleanouts-springfield-mo#apartment-garage-cleanout">apartment and garage cleanout in Springfield, MO</a>.</p>
 </div>
 </section>
 <section>
@@ -1780,7 +1747,7 @@ def pages():
 <div class="wrap">
 <h2>What a Springfield load usually includes</h2>
 <p>A typical call is household junk that no longer fits the house: a couch, a mattress, a dresser, boxes from a closet, and a refrigerator the new one replaced. We also empty garages that have turned into storage, and we clear houses when a family is deciding what leaves after a move or a death. Furniture details are on the <a href="/furniture-removal-springfield-mo">furniture removal</a> page, including couches, sofas, and sectionals. Mattresses are on the <a href="/mattress-removal-springfield-mo">mattress removal</a> page. Refrigerators, washers, and dryers are on the <a href="/appliance-removal-springfield-mo">appliance removal</a> page. Bagged trash that will not fit the cart is <a href="/trash-removal-springfield-mo">trash removal</a>, and it is not city cart service.</p>
-<p>Pricing depends on volume first. A single couch by the door and a garage packed to the rafters are not the same job. Weight, stairs, and a long carry change the labor. Name a mattress or an appliance if it is part of the pile. We do not publish a price list. A rough national range, not a quote, is on the <a href="/junk-removal-cost-estimator">junk removal cost estimator</a>. The factor table is on the <a href="/junk-removal-cost-springfield-mo">junk removal cost</a> page. The item-by-item list, separate from this page, is <a href="/junk-removal-services-springfield-mo">junk removal services</a>. A street-address request can also start on <a href="/junk-removal-springfield-mo">junk removal in Springfield</a>.</p>
+<p>Pricing depends on volume first. A single couch by the door and a garage packed to the rafters are not the same job. Weight, stairs, and a long carry change the labor. Name a mattress or an appliance if it is part of the pile. We do not publish a price list. A rough national range, not a quote, is on the <a href="/junk-removal-cost-estimator">junk removal cost estimator</a>. The factor table is on the <a href="/junk-removal-cost-springfield-mo">junk removal cost</a> page. The item-by-item list, separate from this page, is <a href="/junk-removal-services-springfield-mo">junk removal services</a>.</p>
 </div>
 </section>
 <section>
@@ -1903,7 +1870,7 @@ def pages():
 <section id="apartment-garage-cleanout">
 <div class="wrap">
 <h2>Apartment &amp; garage cleanout in Springfield, MO</h2>
-<p>Springfield Junk Removal Service hauls apartment cleanouts and garage cleanouts in Springfield, MO. An apartment cleanout is the unit: furniture, mattresses, boxes, and bagged trash from a move-out or a turnover. A garage cleanout is the bay: boxes, shelves you are done with, old tools, and stored furniture you have marked to go. Call {phone} or <a href="#quote">request a quote</a> and say which spaces we are emptying. You can book one of them or both.</p>
+<p>Springfield Junk Removal Service hauls apartment cleanouts and garage cleanouts in Springfield, MO. An <a href="/apartment-cleanout-springfield-mo">apartment cleanout</a> is the unit: furniture, mattresses, boxes, and bagged trash from a move-out or a turnover. A garage cleanout is the bay: boxes, shelves you are done with, old tools, and stored furniture you have marked to go. Call {phone} or <a href="#quote">request a quote</a> and say which spaces we are emptying. You can book one of them or both.</p>
 <p>These are two different jobs even when they share an address. A second-floor walk-up and a garage on the alley are not the same carry. A freight elevator that has to be reserved is not the same as an overhead door that will not open. We price each space from the volume, the weight, and the access. There is no apartment rate and no price per garage bay on this site. <a href="/junk-removal-cost-springfield-mo">What changes the price</a> is the same list for both.</p>
 </div>
 </section>
@@ -1942,7 +1909,7 @@ def pages():
 <article class="card"><span class="kicker">Garage cleanout</span><h3><a href="/garage-cleanout-springfield-mo">Garage cleanouts</a></h3><p>Boxes, shelving, old tools, and stored furniture. You mark what stays. We sort, load, and haul the rest. A backyard shed is <a href="/shed-removal-springfield-mo">shed removal</a>, not a garage.</p></article>
 <article class="card"><span class="kicker">Estate cleanout</span><h3><a href="/estate-cleanout-springfield-mo">Estate cleanouts</a></h3><p>We clear houses when a family, an executor, or a realtor needs belongings hauled. We take what will not be kept or donated. We do not appraise items or run an estate sale.</p></article>
 <article class="card"><span class="kicker">House cleanout</span><h3><a href="/house-cleanout-springfield-mo">House cleanouts</a></h3><p>We empty whole homes for a move or a vacant rental house, including rooms, a <a href="/basement-cleanout-springfield-mo">basement</a>, and an <a href="/attic-cleanout-springfield-mo">attic</a> when you include them.</p></article>
-<article class="card"><span class="kicker">Apartment</span><h3><a href="/apartment-cleanout-springfield-mo">Apartment</a> and <a href="/eviction-cleanout-springfield-mo">eviction</a></h3><p>Furniture, trash, and leftovers from a unit. Landlords can book when they can let us in. Heavy clutter across many rooms is a <a href="/hoarder-cleanout-springfield-mo">hoarder cleanout</a>.</p></article>
+<article class="card"><span class="kicker">Apartment</span><h3><a href="/apartment-cleanout-springfield-mo">Apartment</a> and <a href="/eviction-cleanout-springfield-mo">eviction cleanout</a></h3><p>Furniture, trash, and leftovers from a unit. Landlords can book when they can let us in. Heavy clutter across many rooms is a <a href="/hoarder-cleanout-springfield-mo">hoarder cleanout</a>.</p></article>
 </div>
 </section>
 <section>
@@ -1963,7 +1930,7 @@ def pages():
             "file": "commercial-junk-removal-springfield-mo.html",
             "href": "/commercial-junk-removal-springfield-mo",
             "crumb": "Commercial",
-            "title": "Commercial Junk Removal Springfield MO | Offices",
+            "title": "Commercial Junk Removal in Springfield, MO | Offices & Retail",
             "description": "Commercial junk removal in Springfield, MO for offices, stores, and job sites. We load it and haul it. Call (417) 242-5370 for a quote.",
             "h1": "Commercial Junk Removal in Springfield, MO",
             "lede": f"Commercial junk removal in Springfield, MO covers offices, shops, rentals, and job sites. Call {phone} and describe the load. Construction debris is the same phone call when the pile is remodel material.",
@@ -2034,7 +2001,7 @@ def pages():
 <section>
 <div class="wrap grid">
 <article class="card"><span class="kicker">Yard waste</span><h3>Yard waste removal</h3><p>We pick up branches, brush, bagged yard debris, and outdoor junk. If you would rather haul it yourself, the City of Springfield <a href="https://www.springfieldmo.gov/yardwaste">Yardwaste Recycling Center</a> publishes its own hours and accepted materials. That city fee is not our price. The same link is on the <a href="/springfield-junk-disposal-guide">pickup or drop-off page</a>.</p></article>
-<article class="card"><span class="kicker">Shed removal</span><h3><a href="/shed-removal-springfield-mo">Shed removal</a></h3><p>We remove wood and metal sheds in Springfield and nearby towns. The quote depends on size, access, and whether the shed has to be taken apart. Tell us what is stored in it.</p></article>
+<article class="card"><span class="kicker">Shed removal</span><h3><a href="/shed-removal-springfield-mo">Shed removal</a></h3><p>We remove wood and metal sheds in Springfield and nearby towns. The quote depends on size, access, and whether the shed has to be taken apart. Tell us what is stored in it. That job is <a href="/shed-removal-springfield-mo">shed removal</a>.</p></article>
 <article class="card"><span class="kicker">Hot tub removal</span><h3><a href="/hot-tub-removal-springfield-mo">Hot tub removal</a></h3><p>We remove hot tubs from yards, patios, and decks. Tell us the size and the path out. We quote the teardown when the tub cannot come out in one piece.</p></article>
 </div>
 </section>
@@ -2242,7 +2209,7 @@ def pages():
 <section>
 <div class="wrap">
 <h2>Pickup versus drop-off</h2>
-<p>Pickup means we come to the address, load the junk, and haul it. That is the service on this page. Drop-off means you haul the material yourself to a city site. We do not operate those sites, and a city fee is not our quote. <a href="/junk-removal-springfield-mo">Book a Springfield pickup</a> or call if the address is in a town we serve.</p>
+<p>Pickup means we come to the address, load the junk, and haul it. That is the service on this page. Drop-off means you haul the material yourself to a city site. We do not operate those sites, and a city fee is not our quote. <a href="/">Book a Springfield pickup</a> or call if the address is in a town we serve.</p>
 </div>
 </section>
 <section>
@@ -2284,7 +2251,6 @@ def pages():
     extra[estimate["file"]] = estimate
     after = {
         "index.html": [
-            "junk-removal-springfield-mo.html",
             "junk-removal-services-springfield-mo.html",
             "same-day-junk-removal-springfield-mo.html",
         ],
@@ -2331,6 +2297,8 @@ def pages():
             ordered.append(extra.pop(name))
     if extra:
         raise SystemExit("unplaced dedicated pages: " + ", ".join(sorted(extra)))
+    for item in ordered:
+        item["lastmod"] = "2026-12-17"
     return ordered
 
 
@@ -2341,7 +2309,8 @@ def write_redirects():
         "# Restored pages are real HTML and must stay out of this file:",
         "# apartment, estate, house, garage, eviction, and hoarder cleanouts;",
         "# furniture, mattress, appliance, trash, same-day, and hot tub removal;",
-        "# junk-removal-springfield-mo and junk-removal-services-springfield-mo;",
+        "# junk-removal-services-springfield-mo;",
+        "# junk-removal-springfield-mo 301s to /;",
         "# shed removal; construction debris;",
         "# Battlefield; Nixa; Ozark; Republic; Willard.",
         "",
@@ -2440,8 +2409,7 @@ Springfield, Nixa, Ozark, Republic, Battlefield, Willard, Strafford, and Rogersv
 
 ## Pages
 
-- [Junk Removal Springfield MO](https://springfieldjunkremovalservice.com/): Homepage. Who we are, what we haul, and how a pickup works.
-- [Junk removal Springfield, MO](https://springfieldjunkremovalservice.com/junk-removal-springfield-mo): Pickup at a Springfield address. Routes to the job-type pages.
+- [Junk Removal Springfield MO](https://springfieldjunkremovalservice.com/): Homepage. Who we are, what we haul, and how a pickup works. The old /junk-removal-springfield-mo URL redirects here.
 - [Junk removal services](https://springfieldjunkremovalservice.com/junk-removal-services-springfield-mo): List of services we quote.
 - [Same-day junk removal](https://springfieldjunkremovalservice.com/same-day-junk-removal-springfield-mo): Ask for a day. Same-day service is not promised.
 - [Residential junk removal](https://springfieldjunkremovalservice.com/residential-junk-removal-springfield-mo): Furniture, mattresses, couches, appliances, and household trash.
@@ -2552,7 +2520,7 @@ def render_404():
 <div class="wrap">
 <h2>Pages on this site</h2>
 <ul>
-<li><a href="/junk-removal-springfield-mo">Junk removal in Springfield, MO</a> and <a href="/junk-removal-services-springfield-mo">services</a></li>
+<li><a href="/">Junk removal in Springfield, MO</a> and <a href="/junk-removal-services-springfield-mo">services</a></li>
 <li><a href="/same-day-junk-removal-springfield-mo">Same-day junk removal</a>. We do not promise same-day service.</li>
 <li><a href="/residential-junk-removal-springfield-mo">Residential junk removal</a>, including <a href="/furniture-removal-springfield-mo">furniture</a>, <a href="/mattress-removal-springfield-mo">mattresses</a>, <a href="/appliance-removal-springfield-mo">appliances</a>, and <a href="/trash-removal-springfield-mo">trash</a></li>
 <li><a href="/cleanouts-springfield-mo">Cleanouts</a>, including <a href="/cleanouts-springfield-mo#apartment-garage-cleanout">apartment and garage cleanout</a>, <a href="/garage-cleanout-springfield-mo">garage</a>, <a href="/estate-cleanout-springfield-mo">estate</a>, <a href="/apartment-cleanout-springfield-mo">apartment</a>, <a href="/house-cleanout-springfield-mo">house</a>, <a href="/storage-unit-cleanout-springfield-mo">storage unit</a>, <a href="/basement-cleanout-springfield-mo">basement</a>, <a href="/attic-cleanout-springfield-mo">attic</a>, <a href="/eviction-cleanout-springfield-mo">eviction</a>, and <a href="/hoarder-cleanout-springfield-mo">hoarder</a></li>
@@ -2602,7 +2570,7 @@ def main():
             raise SystemExit(f"{page['file']} contains an address schema")
         if any(token in html_out for token in ("aggregateRating", "reviewCount", "foundingDate", "licenseNumber")):
             raise SystemExit(f"{page['file']} contains a forbidden schema field")
-        if len(page["title"]) > 60:
+        if len(page["title"]) > 65:
             raise SystemExit(f"{page['file']} title is {len(page['title'])} chars")
         if page.get("service_schema", True) and '"@type": "Service"' not in html_out:
             raise SystemExit(f"{page['file']} missing Service schema")

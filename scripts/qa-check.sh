@@ -35,7 +35,6 @@ EXPECTED_HTML=(
   junk-removal-cost-estimator.html
   springfield-junk-disposal-guide.html
   contact.html
-  junk-removal-springfield-mo.html
   junk-removal-services-springfield-mo.html
   same-day-junk-removal-springfield-mo.html
   furniture-removal-springfield-mo.html
@@ -55,7 +54,7 @@ EXPECTED_HTML=(
 echo
 echo "--- Page inventory ---"
 HTML_COUNT=$(ls -1 *.html 2>/dev/null | wc -l | tr -d ' ')
-if [ "$HTML_COUNT" -eq 36 ]; then ok "36 HTML pages"; else bad "Expected 36 HTML pages, found $HTML_COUNT"; fi
+if [ "$HTML_COUNT" -eq 35 ]; then ok "35 HTML pages"; else bad "Expected 35 HTML pages, found $HTML_COUNT"; fi
 for f in "${EXPECTED_HTML[@]}"; do
   if [ -f "$f" ]; then ok "present $f"; else bad "missing $f"; fi
 done
@@ -63,7 +62,7 @@ done
 echo
 echo "--- Sitemap, robots, llms, redirects ---"
 SITEMAP_COUNT=$(grep -c '<loc>' sitemap.xml || true)
-if [ "$SITEMAP_COUNT" -eq 35 ]; then ok "sitemap has 35 URLs"; else bad "sitemap has $SITEMAP_COUNT URLs"; fi
+if [ "$SITEMAP_COUNT" -eq 34 ]; then ok "sitemap has 34 URLs"; else bad "sitemap has $SITEMAP_COUNT URLs"; fi
 if grep -q '404.html' sitemap.xml; then bad "sitemap includes 404"; else ok "sitemap omits 404"; fi
 if grep -q 'Allow: /' robots.txt && grep -q 'sitemap.xml' robots.txt; then
   ok "robots.txt allows crawling and lists the sitemap"
@@ -77,7 +76,7 @@ for bot in Googlebot Bingbot GPTBot OAI-SearchBot ClaudeBot Claude-SearchBot Per
     bad "robots missing Allow for $bot"
   fi
 done
-if grep -c '<lastmod>' sitemap.xml | grep -qx "$SITEMAP_COUNT" && grep -q '<lastmod>2026-11-23</lastmod>' sitemap.xml && ! grep -q '<lastmod>2026-11-22</lastmod>' sitemap.xml; then
+if grep -c '<lastmod>' sitemap.xml | grep -qx "$SITEMAP_COUNT" && grep -q '<lastmod>2026-12-17</lastmod>' sitemap.xml && ! grep -q '<lastmod>2026-11-22</lastmod>' sitemap.xml && ! grep -q '<lastmod>2026-11-23</lastmod>' sitemap.xml && ! grep -q '<lastmod>2026-12-09</lastmod>' sitemap.xml; then
   ok "sitemap lastmod on every URL"
 else
   bad "sitemap lastmod missing or not current"
@@ -88,6 +87,16 @@ else
   bad "llms.txt missing"
 fi
 if grep -q ' 301' _redirects; then ok "_redirects has 301s"; else bad "_redirects missing 301"; fi
+if grep -q '^/junk-removal-springfield-mo / 301$' _redirects && grep -q '^/junk-removal-springfield-mo.html / 301$' _redirects && grep -q '^/junk-removal-springfield-mo/ / 301$' _redirects && ! grep -q 'https://springfieldjunkremovalservice.com/junk-removal-springfield-mo<' sitemap.xml && [ ! -f junk-removal-springfield-mo.html ]; then
+  ok "junk-removal-springfield-mo 301s to / and is not a page"
+else
+  bad "junk-removal-springfield-mo should 301 to /"
+fi
+if grep -q '/junk-removal-springfield-mo' llms.txt && ! grep -q 'redirects here' llms.txt; then
+  bad "llms.txt still lists junk-removal-springfield-mo as a page"
+else
+  ok "llms.txt does not list junk-removal-springfield-mo as a live page"
+fi
 
 # Every retired path in _redirects should not still be an HTML file, and the target should exist.
 echo
@@ -120,7 +129,6 @@ RESTORED=(
   junk-removal-ozark-mo
   junk-removal-republic-mo
   junk-removal-willard-mo
-  junk-removal-springfield-mo
   junk-removal-services-springfield-mo
   same-day-junk-removal-springfield-mo
   furniture-removal-springfield-mo
@@ -205,17 +213,17 @@ if grep -q 'id="apartment-garage-cleanout"' cleanouts-springfield-mo.html \
 else
   bad "apartment and garage section, nav link, or FAQ JSON-LD missing"
 fi
-if grep -q '<title>Apartment Cleanout Springfield MO | Junk Removal</title>' apartment-cleanout-springfield-mo.html \
-  && grep -q 'junk removal' apartment-cleanout-springfield-mo.html \
+if grep -q '<title>Apartment Junk Removal &amp; Cleanout | Springfield, MO</title>' apartment-cleanout-springfield-mo.html \
+  && grep -q '<h1>Apartment Junk Removal and Cleanouts in Springfield, MO</h1>' apartment-cleanout-springfield-mo.html \
   && grep -q 'Springfield, MO' apartment-cleanout-springfield-mo.html; then
-  ok "apartment title includes junk removal and Springfield"
+  ok "apartment title and H1 include junk removal and Springfield"
 else
-  bad "apartment title or description missing junk removal or Springfield"
+  bad "apartment title or H1 missing junk removal or Springfield"
 fi
-if grep -q '<title>Commercial Junk Removal Springfield MO' commercial-junk-removal-springfield-mo.html; then
-  ok "commercial title leads with Commercial Junk Removal Springfield MO"
+if grep -q '<title>Commercial Junk Removal in Springfield, MO | Offices &amp; Retail</title>' commercial-junk-removal-springfield-mo.html; then
+  ok "commercial title names offices and retail in Springfield"
 else
-  bad "commercial title missing Springfield query"
+  bad "commercial title missing Springfield offices and retail"
 fi
 if grep -q '<title>Junk Removal Battlefield MO | Springfield Area</title>' junk-removal-battlefield-mo.html; then
   ok "battlefield title includes Springfield"
